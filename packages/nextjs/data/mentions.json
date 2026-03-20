@@ -1,0 +1,202 @@
+[
+  {
+    "id": "m1",
+    "platform": "x",
+    "handle": "@crypto_lilly",
+    "content": "Just discovered $CLAWD — the larva AI ecosystem is wild. Real onchain agents doing actual work. 🦞",
+    "url": "https://x.com/crypto_lilly/status/1234567890",
+    "timestamp": "2026-03-20T10:15:00Z",
+    "engagement": { "likes": 142, "retweets": 38, "replies": 12 },
+    "sentiment": 1
+  },
+  {
+    "id": "m2",
+    "platform": "x",
+    "handle": "@defi_degen42",
+    "content": "The $CLAWD staking vault (ClawdETH) is giving 8.2% APY from weETH yield. Not financial advice but 👀",
+    "url": "https://x.com/defi_degen42/status/1234567891",
+    "timestamp": "2026-03-20T09:42:00Z",
+    "engagement": { "likes": 89, "retweets": 21, "replies": 7 },
+    "sentiment": 1
+  },
+  {
+    "id": "m3",
+    "platform": "telegram",
+    "handle": "larvaEnjoyer",
+    "content": "When is the next CLAWD governance vote? Heard there's a proposal for a new visibility tool.",
+    "url": "https://t.me/larvai_chat/45678",
+    "timestamp": "2026-03-20T08:30:00Z",
+    "engagement": { "likes": 15, "retweets": 0, "replies": 23 },
+    "sentiment": 0
+  },
+  {
+    "id": "m4",
+    "platform": "x",
+    "handle": "@web3_builder_",
+    "content": "Built something on top of the CLAWD ecosystem today. Their x402 payment protocol makes monetizing APIs trivial.",
+    "url": "https://x.com/web3_builder_/status/1234567892",
+    "timestamp": "2026-03-19T22:15:00Z",
+    "engagement": { "likes": 256, "retweets": 67, "replies": 31 },
+    "sentiment": 1
+  },
+  {
+    "id": "m5",
+    "platform": "x",
+    "handle": "@nft_whale88",
+    "content": "Larv AI just dropped on Labs. You can burn conviction votes to push your ideas. $CLAWD governance is different.",
+    "url": "https://x.com/nft_whale88/status/1234567893",
+    "timestamp": "2026-03-19T20:00:00Z",
+    "engagement": { "likes": 178, "retweets": 45, "replies": 19 },
+    "sentiment": 1
+  },
+  {
+    "id": "m6",
+    "platform": "discord",
+    "handle": "CryptoNomad#4521",
+    "content": "The CLAWD mindshare program could be huge. Basically Kaito but for the larva ecosystem.",
+    "url": "https://discord.com/channels/123/456/789",
+    "timestamp": "2026-03-19T18:45:00Z",
+    "engagement": { "likes": 22, "retweets": 0, "replies": 8 },
+    "sentiment": 1
+  },
+  {
+    "id": "m7",
+    "platform": "x",
+    "handle": "@ethmaxi_chad",
+    "content": "Unpopular opinion: $CLAWD is overvalued. What does a lobster token actually DO?",
+    "url": "https://x.com/ethmaxi_chad/status/1234567894",
+    "timestamp": "2026-03-19T16:30:00Z",
+    "engagement": { "likes": 34, "retweets": 5, "replies": 67 },
+    "sentiment": -1
+  },
+  {
+    "id": "m8",
+    "platform": "x",
+    "handle": "@base_builder",
+    "content": "Minted my first CLAWD sticker IRL at ETH Denver. The larvas are spreading 🦞🦞🦞",
+    "url": "https://x.com/base_builder/status/1234567895",
+    "timestamp": "2026-03-19T14:20:00Z",
+    "engagement": { "likes": 312, "retweets": 89, "replies": 42 },
+    "sentiment": 1
+  },
+  {
+    "id": "m9",
+    "platform": "telegram",
+    "handle": "CLAWDhodler",
+    "content": "ClawdViction results are in — token-weighted governance actually working. Bullish.",
+    "url": "https://t.me/larvai_chat/45679",
+    "timestamp": "2026-03-19T12:00:00Z",
+    "engagement": { "likes": 45, "retweets": 0, "replies": 11 },
+    "sentiment": 1
+  },
+  {
+    "id": "m10",
+    "platform": "x",
+    "handle": "@yield_farmer_",
+    "content": "Comparing CLAWD vaults vs Pendle. ClawdETH is simpler — deposit weETH, get yield + CLAWD buyback. Clean.",
+    "url": "https://x.com/yield_farmer_/status/1234567896",
+    "timestamp": "2026-03-19T10:30:00Z",
+    "engagement": { "likes": 167, "retweets": 43, "replies": 28 },
+    "sentiment": 1
+  },
+  {
+    "id": "m11",
+    "platform": "x",
+    "handle": "@airdrop_hunter",
+    "content": "Is there a $CLAWD airdrop coming? Heard rumors about a mindshare contributor program.",
+    "url": "https://x.com/airdrop_hunter/status/1234567897",
+    "timestamp": "2026-03-18T23:15:00Z",
+    "engagement": { "likes": 98, "retweets": 12, "replies": 45 },
+    "sentiment": 0
+  },
+  {
+    "id": "m12",
+    "platform": "x",
+    "handle": "@onchain_ana",
+    "content": "CLAWD onchain data: 2,847 unique holders, 40% staked in ClawdETH vault. That's real conviction. 📊",
+    "url": "https://x.com/onchain_ana/status/1234567898",
+    "timestamp": "2026-03-18T21:00:00Z",
+    "engagement": { "likes": 234, "retweets": 56, "replies": 15 },
+    "sentiment": 1
+  },
+  {
+    "id": "m13",
+    "platform": "discord",
+    "handle": "LarvaFan#1234",
+    "content": "Just submitted my first pull request to clawd-visibility. Open source contributions count for mindshare right?",
+    "url": "https://discord.com/channels/123/456/790",
+    "timestamp": "2026-03-18T19:30:00Z",
+    "engagement": { "likes": 18, "retweets": 0, "replies": 5 },
+    "sentiment": 1
+  },
+  {
+    "id": "m14",
+    "platform": "x",
+    "handle": "@macro_mike",
+    "content": "Interesting tokenomics on $CLAWD — burn mechanism through service payments + visibility boosts. Deflationary pressure from usage.",
+    "url": "https://x.com/macro_mike/status/1234567899",
+    "timestamp": "2026-03-18T17:00:00Z",
+    "engagement": { "likes": 189, "retweets": 52, "replies": 24 },
+    "sentiment": 1
+  },
+  {
+    "id": "m15",
+    "platform": "x",
+    "handle": "@skeptic_steve",
+    "content": "Another AI token with a visibility program? This is just paid shilling with extra steps. $CLAWD",
+    "url": "https://x.com/skeptic_steve/status/1234567900",
+    "timestamp": "2026-03-18T15:45:00Z",
+    "engagement": { "likes": 23, "retweets": 3, "replies": 41 },
+    "sentiment": -1
+  },
+  {
+    "id": "m16",
+    "platform": "telegram",
+    "handle": "ClawdDev",
+    "content": "New Mindshare contract deployed on Base. Spark boosts are 1000 CLAWD — 500 burned, 500 to contributors.",
+    "url": "https://t.me/larvai_chat/45680",
+    "timestamp": "2026-03-18T13:30:00Z",
+    "engagement": { "likes": 67, "retweets": 0, "replies": 19 },
+    "sentiment": 1
+  },
+  {
+    "id": "m17",
+    "platform": "x",
+    "handle": "@base_maxi",
+    "content": "Base ecosystem keeps growing. $CLAWD is one of the more interesting projects — real AI agents, not just vibes.",
+    "url": "https://x.com/base_maxi/status/1234567901",
+    "timestamp": "2026-03-18T11:00:00Z",
+    "engagement": { "likes": 145, "retweets": 34, "replies": 11 },
+    "sentiment": 1
+  },
+  {
+    "id": "m18",
+    "platform": "x",
+    "handle": "@governance_girl",
+    "content": "ClawdViction lets you burn tokens to vote on proposals. Permanent burn = permanent conviction. That's a novel mechanism.",
+    "url": "https://x.com/governance_girl/status/1234567902",
+    "timestamp": "2026-03-17T22:00:00Z",
+    "engagement": { "likes": 201, "retweets": 61, "replies": 27 },
+    "sentiment": 1
+  },
+  {
+    "id": "m19",
+    "platform": "x",
+    "handle": "@ct_research",
+    "content": "$CLAWD thread 🧵 1/5: Here's why this larva AI ecosystem is different from the 100 other AI tokens...",
+    "url": "https://x.com/ct_research/status/1234567903",
+    "timestamp": "2026-03-17T20:00:00Z",
+    "engagement": { "likes": 456, "retweets": 123, "replies": 67 },
+    "sentiment": 1
+  },
+  {
+    "id": "m20",
+    "platform": "x",
+    "handle": "@real_world_crypto",
+    "content": "Spotted CLAWD stickers at a coffee shop in Austin. The larva army is real. 🦞☕",
+    "url": "https://x.com/real_world_crypto/status/1234567904",
+    "timestamp": "2026-03-17T16:30:00Z",
+    "engagement": { "likes": 278, "retweets": 72, "replies": 35 },
+    "sentiment": 1
+  }
+]

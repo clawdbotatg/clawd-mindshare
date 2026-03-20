@@ -1,0 +1,12 @@
+[
+  { "address": "0xf0f9bc9a57e96a0b949e636c74ad50c8e57e2ed8", "handle": "@ct_research", "weeklyScore": 285, "totalScore": 1420, "rank": 1 },
+  { "address": "0x1234567890abcdef1234567890abcdef12345678", "handle": "@base_builder", "weeklyScore": 245, "totalScore": 1180, "rank": 2 },
+  { "address": "0xabcdef1234567890abcdef1234567890abcdef12", "handle": "@onchain_ana", "weeklyScore": 210, "totalScore": 980, "rank": 3 },
+  { "address": "0x2345678901abcdef2345678901abcdef23456789", "handle": "@governance_girl", "weeklyScore": 195, "totalScore": 890, "rank": 4 },
+  { "address": "0x3456789012abcdef3456789012abcdef34567890", "handle": "@web3_builder_", "weeklyScore": 180, "totalScore": 820, "rank": 5 },
+  { "address": "0x4567890123abcdef4567890123abcdef45678901", "handle": "@macro_mike", "weeklyScore": 160, "totalScore": 740, "rank": 6 },
+  { "address": "0x5678901234abcdef5678901234abcdef56789012", "handle": "@real_world_crypto", "weeklyScore": 145, "totalScore": 650, "rank": 7 },
+  { "address": "0x6789012345abcdef6789012345abcdef67890123", "handle": "@crypto_lilly", "weeklyScore": 130, "totalScore": 590, "rank": 8 },
+  { "address": "0x7890123456abcdef7890123456abcdef78901234", "handle": "@defi_degen42", "weeklyScore": 110, "totalScore": 480, "rank": 9 },
+  { "address": "0x8901234567abcdef8901234567abcdef89012345", "handle": "@base_maxi", "weeklyScore": 95, "totalScore": 410, "rank": 10 }
+]

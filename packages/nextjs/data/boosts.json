@@ -1,0 +1,35 @@
+[
+  {
+    "id": 0,
+    "type": "Spark",
+    "buyer": "0xaaaa000000000000000000000000000000000001",
+    "status": "Fulfilled",
+    "totalAmount": "1000",
+    "createdAt": "2026-03-15T10:00:00Z",
+    "fulfilledAt": "2026-03-18T14:00:00Z",
+    "contributors": [
+      { "address": "0xf0f9bc9a57e96a0b949e636c74ad50c8e57e2ed8", "bps": 6000 },
+      { "address": "0x1234567890abcdef1234567890abcdef12345678", "bps": 4000 }
+    ]
+  },
+  {
+    "id": 1,
+    "type": "Blaze",
+    "buyer": "0xbbbb000000000000000000000000000000000002",
+    "status": "Active",
+    "totalAmount": "5000",
+    "createdAt": "2026-03-19T08:00:00Z",
+    "fulfilledAt": null,
+    "contributors": []
+  },
+  {
+    "id": 2,
+    "type": "Spark",
+    "buyer": "0xcccc000000000000000000000000000000000003",
+    "status": "Active",
+    "totalAmount": "1000",
+    "createdAt": "2026-03-20T06:00:00Z",
+    "fulfilledAt": null,
+    "contributors": []
+  }
+]
