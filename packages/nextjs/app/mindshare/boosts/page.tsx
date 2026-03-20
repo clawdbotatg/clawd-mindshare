@@ -56,13 +56,9 @@ const BOOST_TIERS = [
   },
 ];
 
-// CLAWD token address on Base
-const CLAWD_TOKEN = "0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07";
-
 const BoostsPage: NextPage = () => {
   const { address: connectedAddress, isConnected } = useAccount();
   const [boosts, setBoosts] = useState<BoostData[]>([]);
-  const [selectedTier, setSelectedTier] = useState<number | null>(null);
   const [approveCooldown, setApproveCooldown] = useState(false);
 
   // Read allowance for ClawdMindshare contract
