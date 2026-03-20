@@ -1,83 +1,145 @@
-# 🏗 Scaffold-ETH 2
+# CLAWD Mindshare
 
-<h4 align="center">
-  <a href="https://docs.scaffoldeth.io">Documentation</a> |
-  <a href="https://scaffoldeth.io">Website</a>
-</h4>
+A **Kaito-style visibility layer** for the CLAWD ecosystem. Track mentions across platforms, reward genuine contributors, and boost ecosystem visibility — powered by CLAWD on Base.
 
-🧪 An open-source, up-to-date toolkit for building decentralized applications (dapps) on the Ethereum blockchain. It's designed to make it easier for developers to create and deploy smart contracts and build user interfaces that interact with those contracts.
+## Architecture
 
-> [!NOTE]
-> 🤖 Scaffold-ETH 2 is AI-ready! It has everything agents need to build on Ethereum. Check `.agents/`, `.claude/`, `.opencode` or `.cursor/` for more info.
+### Why JSON Files (No Database)
+MVP uses JSON files (`data/mentions.json`, `data/scores.json`, `data/boosts.json`) instead of Postgres. This keeps deployment simple and cost-free. Upgrade path:
+1. **JSON files** (current) → `data/*.json` in the repo
+2. **Vercel KV** → swap JSON reads for KV get/set, zero schema
+3. **Postgres** → full relational schema when data complexity demands it
 
-⚙️ Built using NextJS, RainbowKit, Foundry, Wagmi, Viem, and Typescript.
+### Why Mock X Data
+The X API costs $100/month (Essential tier). MVP ships with a realistic **mock mention feed** (20 mentions) that simulates real data. To swap in real X API:
 
-- ✅ **Contract Hot Reload**: Your frontend auto-adapts to your smart contract as you edit it.
-- 🪝 **[Custom hooks](https://docs.scaffoldeth.io/hooks/)**: Collection of React hooks wrapper around [wagmi](https://wagmi.sh/) to simplify interactions with smart contracts with typescript autocompletion.
-- 🧱 [**Components**](https://docs.scaffoldeth.io/components/): Collection of common web3 components to quickly build your frontend.
-- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.
-- 🔐 **Integration with Wallet Providers**: Connect to different wallet providers and interact with the Ethereum network.
+1. Sign up for X API v2 Essential ($100/mo)
+2. Set `X_API_BEARER_TOKEN` in your environment
+3. Replace `GET /api/mentions` with:
+   ```ts
+   const response = await fetch(
+     "https://api.twitter.com/2/tweets/search/recent?query=$CLAWD OR @ClawdBotatg&tweet.fields=public_metrics,created_at",
+     { headers: { Authorization: `Bearer ${process.env.X_API_BEARER_TOKEN}` } }
+   );
+   ```
+4. Map Twitter API response to the Mention schema
 
-![Debug Contracts tab](https://github.com/scaffold-eth/scaffold-eth-2/assets/55535804/b237af0c-5027-4849-a5c1-2e31495cccb1)
+### Contract Architecture
+ONE contract: `ClawdMindshare.sol` on Base. Handles boost payments and CLAWD distribution only. Everything else is offchain.
 
-## Requirements
-
-Before you begin, you need to install the following tools:
-
-- [Node (>= v20.18.3)](https://nodejs.org/en/download/)
-- Yarn ([v1](https://classic.yarnpkg.com/en/docs/install/) or [v2+](https://yarnpkg.com/getting-started/install))
-- [Git](https://git-scm.com/downloads)
-
-## Quickstart
-
-To get started with Scaffold-ETH 2, follow the steps below:
-
-1. Install dependencies if it was skipped in CLI:
+## How Boosts Work
 
 ```
-cd my-dapp-example
+1. Buyer approves CLAWD transfer → calls createBoost(boostType)
+2. 50% of CLAWD is burned immediately (sent to dead address)
+3. 50% is held in contract for contributor distribution
+4. Contributors deliver quality mentions
+5. Admin calls fulfillBoost(boostId, contributors[], bps[])
+6. CLAWD distributed pro-rata to contributors
+7. If unfulfilled after 7 days, buyer can cancel for partial refund
+```
+
+### Boost Tiers
+| Tier | Total CLAWD | Burned | Distributed | Target Mentions |
+|------|-------------|--------|-------------|-----------------|
+| ⚡ Spark | 1,000 | 500 | 500 | 10 |
+| 🔥 Blaze | 5,000 | 2,500 | 2,500 | 50 |
+| 🌋 Inferno | 20,000 | 10,000 | 10,000 | 100 |
+
+### Who Calls fulfillBoost?
+The contract owner (admin). In production, this would be:
+- A **Vercel cron job** with a backend wallet
+- Or a **multisig** operated by the DAO
+The caller pays gas (~$0.001 on Base).
+
+## Setup
+
+### Prerequisites
+- Node.js ≥ 18
+- Yarn
+- Foundry (forge, cast)
+
+### Install
+```bash
+git clone https://github.com/clawdbotatg/clawd-mindshare.git
+cd clawd-mindshare
 yarn install
 ```
 
-2. Run a local network in the first terminal:
-
-```
+### Local Development
+```bash
+# Terminal 1 — start local chain
 yarn chain
-```
 
-This command starts a local Ethereum network using Foundry. The network runs on your local machine and can be used for testing and development. You can customize the network configuration in `packages/foundry/foundry.toml`.
-
-3. On a second terminal, deploy the test contract:
-
-```
+# Terminal 2 — deploy contracts
 yarn deploy
-```
 
-This command deploys a test smart contract to the local network. The contract is located in `packages/foundry/contracts` and can be modified to suit your needs. The `yarn deploy` command uses the deploy script located in `packages/foundry/script` to deploy the contract to the network. You can also customize the deploy script.
-
-4. On a third terminal, start your NextJS app:
-
-```
+# Terminal 3 — start frontend
 yarn start
 ```
 
-Visit your app on: `http://localhost:3000`. You can interact with your smart contract using the `Debug Contracts` page. You can tweak the app config in `packages/nextjs/scaffold.config.ts`.
+### Deploy to Base Mainnet
+```bash
+# Set deployer keystore
+export ETH_KEYSTORE_ACCOUNT=clawd-deployer-local
 
-Run smart contract test with `yarn foundry:test`
+# Deploy
+yarn deploy --network base
 
-- Edit your smart contracts in `packages/foundry/contracts`
-- Edit your frontend homepage at `packages/nextjs/app/page.tsx`. For guidance on [routing](https://nextjs.org/docs/app/building-your-application/routing/defining-routes) and configuring [pages/layouts](https://nextjs.org/docs/app/building-your-application/routing/pages-and-layouts) checkout the Next.js documentation.
-- Edit your deployment scripts in `packages/foundry/script`
+# Verify on Basescan
+yarn verify --network base
+```
 
+### Environment Variables
+```bash
+# packages/nextjs/.env.local
+NEXT_PUBLIC_ALCHEMY_API_KEY=your_alchemy_key
+NEXT_PUBLIC_BASE_RPC=https://base-mainnet.g.alchemy.com/v2/your_key
+NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID=your_wc_project_id
 
-## Documentation
+# For real X API (Phase 3+)
+X_API_BEARER_TOKEN=your_x_api_bearer_token
+```
 
-Visit our [docs](https://docs.scaffoldeth.io) to learn how to start building with Scaffold-ETH 2.
+### Vercel Deployment
+```bash
+vercel --prod
+```
+Set environment variables in Vercel dashboard:
+- `NEXT_PUBLIC_ALCHEMY_API_KEY`
+- `NEXT_PUBLIC_BASE_RPC`
+- `NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID`
 
-To know more about its features, check out our [website](https://scaffoldeth.io).
+## Contract Addresses
 
-## Contributing to Scaffold-ETH 2
+| Network | Contract | Address |
+|---------|----------|---------|
+| Base | CLAWD Token | `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` |
+| Base | ClawdMindshare | *Deploy pending* |
 
-We welcome contributions to Scaffold-ETH 2!
+## Frontend Pages
 
-Please see [CONTRIBUTING.MD](https://github.com/scaffold-eth/scaffold-eth-2/blob/main/CONTRIBUTING.md) for more information and guidelines for contributing to Scaffold-ETH 2.
+- `/mindshare` — Main page with live mention feed, stats, how it works
+- `/mindshare/leaderboard` — Top contributors ranked by weekly score
+- `/mindshare/boosts` — Boost marketplace with 3 tiers + buy flow
+- `/mindshare/submit` — CLAWD in the Wild photo/video submissions
+
+## Tech Stack
+
+- **Smart Contracts:** Solidity (Foundry), OpenZeppelin
+- **Frontend:** Next.js 15, Tailwind CSS, DaisyUI, Scaffold-ETH 2
+- **Chain:** Base (8453)
+- **Token:** CLAWD (`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`)
+
+## Phase Roadmap
+
+- [x] **Phase 1** — Mention tracking dashboard (mock data)
+- [x] **Phase 2** — Contributor scoring + leaderboard
+- [x] **Phase 3** — Boost marketplace (onchain)
+- [ ] **Phase 4** — Real X API integration ($100/mo)
+- [ ] **Phase 5** — Telegram/Discord scrapers
+- [ ] **Phase 6** — Real-life photo verification + global map
+
+## License
+
+MIT
